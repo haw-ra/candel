@@ -1,0 +1,49 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django
+*.log
+local_settings.py
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Database
+db.sqlite3
+db.sqlite3-journal
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# User uploaded media
+media/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# SQLite databases and backups
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tool history
+.brud/

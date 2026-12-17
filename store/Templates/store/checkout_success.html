@@ -1,0 +1,305 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تم استلام طلبك | It.Candle</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+
+    <style>
+        .success-page {
+            max-width: 600px;
+            margin: 55px auto;
+            padding: 30px;
+            text-align: center;
+            background: #fffaf0;
+            border-radius: 18px;
+            color: #263e46;
+        }
+
+        .success-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            color: #527d62;
+        }
+
+        .success-page h1 {
+            margin-bottom: 15px;
+        }
+
+        .success-info {
+            background: #f3eadc;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            line-height: 2.2;
+            overflow-wrap: anywhere;
+        }
+
+        .success-info p {
+            margin: 8px 0;
+        }
+
+        .tracking-code {
+            direction: ltr;
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            word-break: break-all;
+            margin-top: 5px;
+        }
+
+        .save-warning {
+            background: #fff0d9;
+            border: 1px solid #e5c28f;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: right;
+            line-height: 2;
+        }
+
+        .save-warning strong {
+            display: block;
+            color: #8a5722;
+            margin-bottom: 5px;
+        }
+
+        .save-warning p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .success-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .success-actions a,
+        .success-actions button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        /* زر نسخ بيانات الطلب - الزر الأهم */
+        .copy-button {
+            background: #527d62;
+            color: white;
+            border: 1px solid #527d62;
+            font-weight: bold !important;
+        }
+
+        .copy-button:hover {
+            background: #42664f;
+        }
+
+        /* بقية الأزرار بلون موحد وهادئ */
+        .print-button,
+        .home-button,
+        .track-button {
+            background: #f3eadc;
+            color: #263e46;
+            border: 1px solid #d8cbbb;
+        }
+
+        .print-button:hover,
+        .home-button:hover,
+        .track-button:hover {
+            background: #e9dece;
+        }
+
+        .copy-message {
+            color: #527d62;
+            font-size: 14px;
+            margin-top: 10px;
+            min-height: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .success-page {
+                margin: 20px 12px;
+                padding: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white !important;
+            }
+
+            .site-header,
+            .site-footer,
+            .success-actions {
+                display: none !important;
+            }
+
+            .success-page {
+                max-width: 100%;
+                margin: 0;
+                padding: 20px;
+                background: white;
+                border: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-flame">♨</span>
+        <span class="brand-name">It.Candle</span>
+        <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+    </a>
+</header>
+
+<main class="success-page">
+
+    <div class="success-icon">✓</div>
+
+    <h1>تم استلام طلبك بنجاح!</h1>
+
+    <p>
+        شكراً لثقتك بـ It.Candle.
+        سنعمل على تجهيز طلبك والتواصل معك لتأكيده.
+    </p>
+
+    <section class="success-info">
+
+        <p>
+            <strong>رقم الطلب:</strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>رمز التتبع:</strong>
+            <span class="tracking-code">{{ order.tracking_code }}</span>
+        </p>
+
+        <p>
+            <strong>طريقة الدفع:</strong>
+            الدفع عند الاستلام
+        </p>
+
+        <p>
+            <strong>أجور التوصيل:</strong>
+            {{ order.shipping_fee|floatformat:0 }} د.ع
+        </p>
+
+        <p>
+            <strong>المجموع النهائي:</strong>
+            {{ order.total|floatformat:0 }} د.ع
+        </p>
+
+    </section>
+
+    <section class="save-warning">
+
+        <strong>⚠️ تنبيه مهم — احتفظي ببيانات طلبك</strong>
+
+        <p>
+            يرجى حفظ رقم الطلب ورمز التتبع في مكان آمن.
+            ستحتاجين إليهما للرجوع إلى طلبك ومعرفة حالته لاحقاً.
+        </p>
+
+        <p>
+            في حال فقدان هذه البيانات، قد يصعب علينا العثور على طلبك.
+            لذلك ننصحك بنسخها أو حفظ نسخة من هذه الصفحة قبل مغادرتها.
+        </p>
+
+    </section>
+
+    <div class="success-actions">
+
+        <button
+            type="button"
+            class="copy-button"
+            onclick="copyOrderDetails()"
+        >
+            نسخ بيانات الطلب
+        </button>
+
+        <button
+            type="button"
+            class="print-button"
+            onclick="window.print()"
+        >
+            طباعة / حفظ PDF
+        </button>
+
+        <a href="{% url 'home' %}" class="home-button">
+            العودة إلى المتجر
+        </a>
+
+        <a
+            href="{% url 'track_order' order.tracking_code %}"
+            class="track-button"
+        >
+            تتبع طلبي
+        </a>
+
+    </div>
+
+    <p id="copyMessage" class="copy-message" aria-live="polite"></p>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">It.Candle</div>
+    <p>شموع تصنع لحظات أجمل © 2026</p>
+</footer>
+
+<script>
+    function copyOrderDetails() {
+
+        const orderDetails =
+            "طلب من It.Candle\n" +
+            "رقم الطلب: #{{ order.id }}\n" +
+            "رمز التتبع: {{ order.tracking_code }}\n" +
+            "طريقة الدفع: الدفع عند الاستلام\n" +
+            "أجور التوصيل: {{ order.shipping_fee|floatformat:0 }} د.ع\n" +
+            "المجموع النهائي: {{ order.total|floatformat:0 }} د.ع";
+
+        const message = document.getElementById("copyMessage");
+
+        const textArea = document.createElement("textarea");
+        textArea.value = orderDetails;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+
+        document.body.appendChild(textArea);
+        textArea.select();
+
+        try {
+            const copied = document.execCommand("copy");
+
+            if (copied) {
+                message.textContent = "تم نسخ بيانات طلبك بنجاح ✓";
+            } else {
+                message.textContent = "تعذر النسخ، يرجى حفظ البيانات يدوياً.";
+            }
+
+        } catch (error) {
+            message.textContent = "تعذر النسخ، يرجى حفظ البيانات يدوياً.";
+        }
+
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>

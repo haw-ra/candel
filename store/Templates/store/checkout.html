@@ -1,0 +1,178 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إكمال الطلب | It.Candle</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+
+    <style>
+        .checkout-page {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 24px;
+            background: #fffaf0;
+            border-radius: 18px;
+            color: #263e46;
+        }
+
+        .checkout-page h1 {
+            text-align: center;
+        }
+
+        .checkout-page label {
+            display: block;
+            margin: 16px 0 7px;
+        }
+
+        .checkout-page input,
+        .checkout-page textarea,
+        .checkout-page select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #e3d5c4;
+            border-radius: 9px;
+            font: inherit;
+            background: white;
+        }
+
+        .checkout-page textarea {
+            min-height: 90px;
+        }
+
+        .checkout-total {
+            margin: 24px 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .checkout-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .checkout-actions button,
+        .checkout-back {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border-radius: 9px;
+            font: inherit;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .checkout-back {
+            display: block;
+            border: 1px solid #263e46;
+            color: #263e46;
+            background: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .checkout-page {
+                margin: 20px 12px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-flame">♨</span>
+        <span class="brand-name">It.Candle</span>
+        <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+    </a>
+</header>
+
+<main class="checkout-page">
+
+    <h1>إكمال الطلب</h1>
+
+    <p>أدخلي معلومات التوصيل لإكمال طلبك.</p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {% if error %}
+            <p style="color: #a83250; margin-bottom: 15px;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <label for="customer_name">الاسم الكامل</label>
+        <input
+            id="customer_name"
+            name="customer_name"
+            type="text"
+            required
+        >
+
+        <label for="phone">رقم الهاتف</label>
+        <input
+            id="phone"
+            name="phone"
+            type="tel"
+            required
+        >
+
+        <label for="city">المحافظة</label>
+        <input
+            id="city"
+            name="city"
+            type="text"
+            required
+        >
+
+        <label for="address">العنوان التفصيلي</label>
+        <textarea
+            id="address"
+            name="address"
+            required
+        ></textarea>
+
+        <label for="payment">طريقة الدفع</label>
+        <select id="payment" name="payment" required>
+            <option value="cod">الدفع عند الاستلام</option>
+        </select>
+
+        <div class="checkout-total">
+            المجموع الكلي: {{ total|floatformat:0 }} د.ع
+        </div>
+
+        <div class="checkout-actions">
+
+            <button type="submit" class="cart-action">
+                تأكيد الطلب
+            </button>
+
+            <a href="{% url 'cart_detail' %}" class="checkout-back">
+                إلغاء والعودة إلى السلة
+            </a>
+
+        </div>
+
+    </form>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">It.Candle</div>
+    <p>شموع تصنع لحظات أجمل © 2026</p>
+</footer>
+
+</body>
+</html>

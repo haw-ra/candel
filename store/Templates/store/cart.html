@@ -1,0 +1,122 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة التسوق | It.Candle</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-flame">♨</span>
+        <span class="brand-name">It.Candle</span>
+        <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="{% url 'home' %}">الرئيسية</a>
+        <a href="{% url 'home' %}#collections">المجموعات</a>
+    </nav>
+</header>
+
+<main class="cart-page">
+    <h1>سلة التسوق</h1>
+
+    {% if cart_error %}
+        <p class="cart-error" role="alert">{{ cart_error }}</p>
+    {% endif %}
+
+    {% if cart_items %}
+        <div class="cart-layout">
+            <section class="cart-items">
+
+                {% for item in cart_items %}
+                    <article class="cart-item">
+
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}"
+                                 alt="{{ item.product.name }}">
+                        {% endif %}
+
+                        <div>
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p>
+                                سعر القطعة:
+                                {{ item.product.price|floatformat:0 }} د.ع
+                            </p>
+
+                            <p>
+                                الكمية:
+                            </p>
+
+                            <div class="quantity-control">
+
+                                <form method="POST"
+                                      action="{% url 'update_cart' item.product.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden"
+                                           name="quantity"
+                                           value="{{ item.quantity|add:'-1' }}">
+                                    <button type="submit"
+                                            aria-label="تقليل الكمية">−</button>
+                                </form>
+
+                                <span>{{ item.quantity }}</span>
+
+                                <form method="POST"
+                                      action="{% url 'update_cart' item.product.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden"
+                                           name="quantity"
+                                           value="{{ item.quantity|add:'1' }}">
+                                    <button type="submit"
+                                            aria-label="زيادة الكمية"
+                                            {% if item.quantity >= item.product.max_order_quantity %}disabled{% endif %}>+</button>
+                                </form>
+
+                            </div>
+
+                            <p>
+                                سعر المنتجات:
+                                {{ item.subtotal|floatformat:0 }} د.ع
+                            </p>
+                        </div>
+
+                    </article>
+                {% endfor %}
+
+            </section>
+
+            <div class="cart-buttons">
+                <a href="{% url 'home' %}" class="cart-action">
+                    متابعة التسوق
+                </a>
+
+                <a href="{% url 'checkout' %}" class="cart-action">
+                    إكمال الطلب
+                </a>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="cart-empty">
+            <p>سلة التسوق فارغة حاليًا 🕯️</p>
+            <a href="{% url 'home' %}" class="cart-action">
+                تصفحي المنتجات
+            </a>
+        </div>
+    {% endif %}
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">It.Candle</div>
+    <p>شموع تصنع لحظات أجمل © 2026</p>
+</footer>
+
+</body>
+</html>

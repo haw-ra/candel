@@ -1,0 +1,106 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ collection.name }} | It.Candle</title>
+
+    <link rel="stylesheet"
+          href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-flame">♨</span>
+        <span class="brand-name">It.Candle</span>
+        <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="{% url 'home' %}">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="{% url 'home' %}#collections">المجموعات</a>
+        <a href="{% url 'track_search' %}">تتبع طلبي</a>
+        <a href="{% url 'home' %}#contact">تواصل معنا</a>
+    </nav>
+
+    <div class="header-actions">
+        <a href="#products" class="icon-button"
+           aria-label="المنتجات">⌕</a>
+           
+<a href="{% url 'cart_detail' %}" class="cart-link" aria-label="سلة التسوق">
+    🛒 <span class="cart-count">{{ cart_count|default:0 }}</span>
+</a>
+
+        
+    </div>
+</header>
+
+<main>
+    <section class="category-hero"
+        {% if collection.banner %}
+        style="--banner-image: url('{{ collection.banner.url }}')"
+        {% endif %}>
+
+        <div class="category-hero-content">
+            <p class="hero-eyebrow">اكتشفي مجموعتنا</p>
+
+            <h1>{{ collection.name }}</h1>
+
+            {% if collection.description %}
+                <p class="hero-description">
+                    {{ collection.description }}
+                </p>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="category-products" id="products">
+        <div class="products-toolbar">
+           <span>{{ products|length }} منتج</span>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy">
+                    {% endif %}
+
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+
+                        <p class="product-price">
+                            {{ product.price|floatformat:0 }} د.ع
+                        </p>
+
+                        <form method="post" action="{% url 'add_to_cart' product.id %}">
+                           {% csrf_token %}
+                           <button class="add-to-cart" type="submit">أضف للسلة</button>
+                         </form>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-products">
+                    لا توجد منتجات في هذا القسم حاليًا.
+                </p>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer" id="contact">
+    <p>تابعينا على إنستغرام · @it.candle1</p>
+    <div class="footer-brand">It.Candle</div>
+    <p>شموع تصنع لحظات أجمل © 2026</p>
+</footer>
+
+</body>
+</html>

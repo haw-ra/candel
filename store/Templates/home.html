@@ -1,0 +1,95 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Candel | شموع تصنع لحظات أجمل</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="{% url 'home' %}" class="brand">
+            <span class="brand-flame">♨</span>
+            <span class="brand-name">It.Candle</span>
+            <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="{% url 'home' %}" class="active">الرئيسية</a>
+            
+            <a href="#collections">المجموعات</a>
+          
+            <a href="#contact">تواصل معنا</a>
+            <a href="{% url 'track_search' %}">تتبع طلبي</a>
+        </nav>
+
+        <div class="header-actions">
+           
+<a href="{% url 'cart_detail' %}" class="cart-link" aria-label="سلة التسوق">
+    🛒 <span class="cart-count">{{ cart_count|default:0 }}</span>
+</a>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-eyebrow">لحظات تستحق أن تُضاء</p>
+                <h1>نضيء مساحتك<br>بالفن والجمال</h1>
+                <p class="hero-description">
+                    شموع يدوية الصنع... لتجربة استثنائية في كل لحظة
+                </p>
+                <a href="#collections" class="primary-button">
+                    ابدئي رحلتك <span>←</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="collections" id="collections">
+            <div class="section-heading">
+                <h2>اكتشفي مجموعاتنا</h2>
+                <p>كل شمعة... حكاية مختلفة</p>
+            </div>
+
+            <div class="collection-grid">
+                {% for collection in collections %}
+                    <a href="{% url 'collection_detail' slug=collection.slug %}"
+                       class="collection-card">
+
+                        {% if collection.image %}
+                            <img
+                                src="{{ collection.image.url }}"
+                                alt="{{ collection.name }}"
+                                loading="lazy">
+                        {% endif %}
+
+                        <div class="collection-info">
+                            <h3>{{ collection.name }}</h3>
+                            <span>اكتشفي المجموعة ←</span>
+                        </div>
+
+                    </a>
+                {% empty %}
+                    <p>ماكو أقسام مضافة حالياً.</p>
+                {% endfor %}
+            </div>
+        </section>
+        
+
+        
+
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <p>تابعينا على إنستغرام · @it.candle1</p>
+        <div class="footer-brand">It.Candle</div>
+        <p>شموع تصنع لحظات أجمل © 2026</p>
+    </footer>
+
+</body>
+</html>

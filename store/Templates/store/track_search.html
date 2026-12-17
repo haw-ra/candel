@@ -1,0 +1,229 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تتبع طلبي | It.Candle</title>
+
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+
+    <style>
+        .track-search-page {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 30px;
+            background: #fffaf0;
+            border-radius: 18px;
+            color: #263e46;
+        }
+
+        .track-search-page h1 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .track-intro {
+            text-align: center;
+            color: #777;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .track-option {
+            background: white;
+            border: 1px solid #e3d5c4;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .track-option h3 {
+            margin: 0 0 10px;
+        }
+
+        .track-option p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .track-option label {
+            display: block;
+            margin: 14px 0 7px;
+        }
+
+        .track-option input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: 1px solid #e3d5c4;
+            border-radius: 9px;
+            font: inherit;
+            background: white;
+        }
+
+        .tracking-code-input {
+            direction: ltr;
+            text-align: center;
+        }
+
+        .track-option button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #263e46;
+            color: white;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .track-error {
+            color: #a83250;
+            background: #f9e5e9;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+        }
+
+        .track-back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #263e46;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .track-search-page {
+                margin: 20px 12px;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="{% url 'home' %}" class="brand">
+        <span class="brand-flame">♨</span>
+        <span class="brand-name">It.Candle</span>
+        <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+    </a>
+</header>
+
+<main class="track-search-page">
+
+    <h1>تتبعي طلبك 🕯️</h1>
+
+    <p class="track-intro">
+        اختاري الطريقة المناسبة للعثور على طلبك
+        ومعرفة حالته.
+    </p>
+
+    {% if error %}
+        <div class="track-error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- الطريقة الأولى: رمز التتبع -->
+
+    <section class="track-option">
+
+        <h3>① البحث برمز التتبع</h3>
+
+        <p>
+            أدخلي رمز التتبع الذي حصلتِ عليه
+            بعد إكمال طلبك.
+        </p>
+
+        <form method="post" action="{% url 'track_search' %}">
+            {% csrf_token %}
+            <label for="tracking_code">
+                رمز التتبع
+            </label>
+
+            <input
+                class="tracking-code-input"
+                id="tracking_code"
+                type="text"
+                name="tracking_code"
+                placeholder="أدخلي رمز التتبع"
+                required
+            >
+
+            <button type="submit">
+                البحث برمز التتبع
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- الطريقة الثانية: رقم الطلب والهاتف -->
+
+    <section class="track-option">
+
+        <h3>② البحث برقم الطلب</h3>
+
+        <p>
+            إذا فقدتِ رمز التتبع، أدخلي رقم طلبك
+            ورقم الهاتف الذي استخدمتِه عند الشراء.
+        </p>
+
+        <form method="post" action="{% url 'track_search' %}">
+            {% csrf_token %}
+
+            <label for="order_id">
+                رقم الطلب
+            </label>
+
+            <input
+                id="order_id"
+                type="number"
+                name="order_id"
+                min="1"
+                placeholder="مثلاً: 3"
+                required
+            >
+
+            <label for="phone">
+                رقم الهاتف
+            </label>
+
+            <input
+                id="phone"
+                type="tel"
+                name="phone"
+                placeholder="رقم الهاتف المسجل بالطلب"
+                required
+            >
+
+            <button type="submit">
+                البحث عن طلبي
+            </button>
+
+        </form>
+
+    </section>
+
+    <a href="{% url 'home' %}" class="track-back">
+        العودة إلى المتجر
+    </a>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">It.Candle</div>
+    <p>شموع تصنع لحظات أجمل © 2026</p>
+</footer>
+
+</body>
+</html>

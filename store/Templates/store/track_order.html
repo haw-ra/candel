@@ -1,0 +1,255 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تتبع الطلب | It.Candle</title>
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+
+    <style>
+        .tracking-page {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 25px;
+            background: #fffaf0;
+            border-radius: 18px;
+            color: #263e46;
+        }
+
+        .tracking-page h1 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .tracking-intro {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .tracking-status {
+            text-align: center;
+            padding: 22px;
+            background: #f3eadc;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .tracking-status strong {
+            display: block;
+            font-size: 23px;
+            margin-top: 10px;
+        }
+
+        .tracking-details {
+            line-height: 2.2;
+            margin-bottom: 20px;
+        }
+
+        .tracking-code {
+            direction: ltr;
+            text-align: center;
+            overflow-wrap: anywhere;
+            background: white;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .tracking-items {
+            border-top: 1px solid #e3d5c4;
+            padding-top: 15px;
+            margin-top: 20px;
+        }
+
+        .tracking-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #e3d5c4;
+        }
+
+        .tracking-item-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .tracking-item-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .tracking-total {
+            border-top: 1px solid #e3d5c4;
+            margin-top: 15px;
+            padding-top: 15px;
+            font-weight: bold;
+            line-height: 2.3;
+        }
+
+        .tracking-home {
+            display: block;
+            width: fit-content;
+            min-width: 200px;
+            margin: 28px auto 5px;
+            padding: 13px 25px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 9px;
+            background: #263e46;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tracking-home:hover {
+            background: #405c64;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .tracking-page {
+                margin: 20px 12px;
+                padding: 18px;
+            }
+
+            .tracking-item-details {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="{% url 'track_search' %}" class="tracking-home">
+    البحث عن طلب آخر
+</a>
+
+<a href="{% url 'home' %}" class="tracking-home">
+    العودة إلى الصفحة الرئيسية
+</a>
+        <span class="brand-flame">♨</span>
+        <span class="brand-name">It.Candle</span>
+        <span class="brand-tagline">شموع تصنع لحظات أجمل</span>
+    </a>
+</header>
+
+<main class="tracking-page">
+
+    <h1>تتبع طلبك</h1>
+
+    <p class="tracking-intro">
+        تابعي حالة طلبك من It.Candle
+    </p>
+
+    <section class="tracking-status">
+        <div>حالة طلبك الحالية</div>
+
+        <strong>{{ order.get_status_display }}</strong>
+
+        {% if order.status == "pending" %}
+            <p>استلمنا طلبك، وهو بانتظار التأكيد.</p>
+        {% elif order.status == "confirmed" %}
+            <p>تم تأكيد طلبك، وسيتم تجهيزه قريباً.</p>
+        {% elif order.status == "preparing" %}
+            <p>طلبك قيد التجهيز حالياً.</p>
+        {% elif order.status == "shipped" %}
+            <p>طلبك خرج للتوصيل.</p>
+        {% elif order.status == "delivered" %}
+            <p>تم توصيل طلبك بنجاح. نتمنى أن تستمتعي به!</p>
+        {% elif order.status == "cancelled" %}
+            <p>تم إلغاء هذا الطلب.</p>
+        {% endif %}
+    </section>
+
+    <section class="tracking-details">
+
+        <p>
+            <strong>رقم الطلب:</strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>تاريخ الطلب:</strong>
+            {{ order.created_at|date:"Y-m-d" }}
+        </p>
+
+      
+
+    </section>
+
+    <section class="tracking-items">
+
+        <h3>المنتجات المطلوبة</h3>
+
+        {% for entry in tracking_items %}
+
+            <div class="tracking-item">
+
+                <div class="tracking-item-name">
+                    {{ entry.item.product_name }}
+                </div>
+
+                <div class="tracking-item-details">
+                    <span>
+                        سعر القطعة:
+                        {{ entry.item.price|floatformat:0 }} د.ع
+                    </span>
+
+                    <span>
+                        الكمية:
+                        {{ entry.item.quantity }}
+                    </span>
+
+                    <strong>
+                        المجموع:
+                        {{ entry.subtotal|floatformat:0 }} د.ع
+                    </strong>
+                </div>
+
+            </div>
+
+        {% empty %}
+            <p>لا توجد منتجات مسجلة لهذا الطلب.</p>
+        {% endfor %}
+
+        <div class="tracking-total">
+
+            <div>
+                مجموع المنتجات:
+                {{ subtotal|floatformat:0 }} د.ع
+            </div>
+
+            <div>
+                أجور التوصيل:
+                {{ order.shipping_fee|floatformat:0 }} د.ع
+            </div>
+
+            <div>
+                المجموع النهائي:
+                {{ order.total|floatformat:0 }} د.ع
+            </div>
+
+        </div>
+
+    </section>
+
+    <a href="{% url 'home' %}" class="tracking-home">
+        العودة إلى الصفحة الرئيسية
+    </a>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-brand">It.Candle</div>
+    <p>شموع تصنع لحظات أجمل © 2026</p>
+</footer>
+
+</body>
+</html>
