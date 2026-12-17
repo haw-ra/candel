@@ -4,6 +4,52 @@
 
 It.Candle is an Arabic, right-to-left online storefront for browsing candle collections and products, placing cash-on-delivery orders, and checking order status. It is built with Django and uses SQLite for local development.
 
+## Screenshots
+
+**الصفحة الرئيسية**
+
+![الصفحة الرئيسية](screenshots/Screenshot%202026-12-17%20164231.png)
+
+**استكشاف مجموعات الشموع**
+
+![استكشاف مجموعات الشموع](screenshots/Screenshot%202026-12-17%20164245.png)
+
+**مجموعات الشموع — الجزء السفلي**
+
+![مجموعات الشموع — الجزء السفلي](screenshots/Screenshot%202026-12-17%20164252.png)
+
+**صفحة مجموعة الشموع الفنية**
+
+![صفحة مجموعة الشموع الفنية](screenshots/Screenshot%202026-12-17%20164305.png)
+
+**منتج ضمن مجموعة الشموع الفنية**
+
+![منتج ضمن مجموعة الشموع الفنية](screenshots/Screenshot%202026-12-17%20164311.png)
+
+**البحث عن طلب لتتبّعه**
+
+![البحث عن طلب لتتبّعه](screenshots/Screenshot%202026-12-17%20164324.png)
+
+**البحث باستخدام رقم الطلب ورقم الهاتف**
+
+![البحث باستخدام رقم الطلب ورقم الهاتف](screenshots/Screenshot%202026-12-17%20164335.png)
+
+**تفاصيل الطلب وحالته**
+
+![تفاصيل الطلب وحالته](screenshots/Screenshot%202026-12-17%20164353.png)
+
+**المنتجات وإجمالي الطلب**
+
+![المنتجات وإجمالي الطلب](screenshots/Screenshot%202026-12-17%20164402.png)
+
+**سلة التسوق**
+
+![سلة التسوق](screenshots/Screenshot%202026-12-17%20164413.png)
+
+**إتمام الطلب ومعلومات التوصيل**
+
+![إتمام الطلب ومعلومات التوصيل](screenshots/Screenshot%202026-12-17%20164440.png)
+
 ## Key Features
 
 - Browse active collections and their active products.
